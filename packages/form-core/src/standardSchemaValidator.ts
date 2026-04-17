@@ -64,9 +64,10 @@ const transformFormIssues = <TSource extends ValidationSource>(
   formValue: unknown,
 ): TStandardSchemaValidatorIssue<TSource> => {
   const schemaErrors = prefixSchemaToErrors(issues, formValue)
+  const { '': _rootIssues, ...fieldErrors } = schemaErrors
   return {
     form: schemaErrors,
-    fields: schemaErrors,
+    fields: fieldErrors,
   } as TStandardSchemaValidatorIssue<TSource>
 }
 
